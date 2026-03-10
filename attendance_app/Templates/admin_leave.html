@@ -1,0 +1,53 @@
+{% extends "admin_base.html" %}
+
+{% block title %}Manage Leave{% endblock %}
+
+{% block content %}
+<div class="panel">
+    <h1 style="margin-top: 0;">Manage Leave</h1>
+    <p style="color:#64748b;">Student leave requests are handled by staff. Admin can manage only staff leave requests here.</p>
+
+    <h3 style="margin: 22px 0 8px;">Staff Leave Requests</h3>
+    <div style="overflow:auto;">
+        <table style="width:100%; border-collapse:collapse;">
+            <thead>
+                <tr>
+                    <th style="text-align:left; border-bottom:1px solid #e6edf8; padding:10px 6px;">Staff Username</th>
+                    <th style="text-align:left; border-bottom:1px solid #e6edf8; padding:10px 6px;">From</th>
+                    <th style="text-align:left; border-bottom:1px solid #e6edf8; padding:10px 6px;">To</th>
+                    <th style="text-align:left; border-bottom:1px solid #e6edf8; padding:10px 6px;">Reason</th>
+                    <th style="text-align:left; border-bottom:1px solid #e6edf8; padding:10px 6px;">Status</th>
+                    <th style="text-align:left; border-bottom:1px solid #e6edf8; padding:10px 6px;">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for request in staff_leave_requests %}
+                    <tr>
+                        <td style="border-bottom:1px solid #f1f5f9; padding:10px 6px;">{{ request.staff_user.username }}</td>
+                        <td style="border-bottom:1px solid #f1f5f9; padding:10px 6px;">{{ request.start_date }}</td>
+                        <td style="border-bottom:1px solid #f1f5f9; padding:10px 6px;">{{ request.end_date }}</td>
+                        <td style="border-bottom:1px solid #f1f5f9; padding:10px 6px;">{{ request.reason }}</td>
+                        <td style="border-bottom:1px solid #f1f5f9; padding:10px 6px; text-transform:capitalize;">{{ request.status }}</td>
+                        <td style="border-bottom:1px solid #f1f5f9; padding:10px 6px;">
+                            {% if request.status == 'pending' %}
+                                <form method="post" style="display:flex; gap:8px;">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="staff_leave_id" value="{{ request.id }}">
+                                    <button type="submit" name="action" value="approve_staff_leave" style="border:1px solid #16a34a; color:#166534; background:#ecfdf5; border-radius:6px; padding:4px 8px; cursor:pointer;">Approve</button>
+                                    <button type="submit" name="action" value="reject_staff_leave" style="border:1px solid #dc2626; color:#991b1b; background:#fef2f2; border-radius:6px; padding:4px 8px; cursor:pointer;">Reject</button>
+                                </form>
+                            {% else %}
+                                <span style="color:#64748b;">No action</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="6" style="padding:12px 6px; color:#64748b;">No staff leave requests found.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
