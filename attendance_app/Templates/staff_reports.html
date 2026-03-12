@@ -1,0 +1,94 @@
+{% extends "staff_base.html" %}
+
+{% block staff_content %}
+<style>
+    .grid {
+        margin-top: 12px;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+    }
+    .metric {
+        background: #fff;
+        border: 1px solid #e6edf8;
+        border-radius: 12px;
+        padding: 14px;
+    }
+    .metric .label { color: #64748b; font-size: 0.95rem; }
+    .metric .value { font-size: 2rem; font-weight: 700; margin-top: 6px; color: #1d4ed8; }
+    .panel {
+        margin-top: 14px;
+        background: #fff;
+        border: 1px solid #e6edf8;
+        border-radius: 12px;
+        padding: 16px;
+    }
+    .bars {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        align-items: end;
+        min-height: 180px;
+        gap: 12px;
+    }
+    .bar { width: 26px; margin: 0 auto; background: linear-gradient(180deg, #5491ff, #2f6fed); border-radius: 6px 6px 0 0; }
+    .bar-label { text-align: center; margin-top: 8px; color: #64748b; font-size: 0.9rem; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { text-align: left; border-bottom: 1px solid #eef2f9; padding: 8px 4px; }
+    @media (max-width: 960px) {
+        .grid { grid-template-columns: 1fr; }
+    }
+</style>
+
+<section class="grid">
+    <article class="metric">
+        <div class="label">Monthly Average</div>
+        <div class="value">{{ monthly_average }}%</div>
+    </article>
+    <article class="metric">
+        <div class="label">Critical Attendance</div>
+        <div class="value">{{ critical_attendance }}</div>
+    </article>
+    <article class="metric">
+        <div class="label">Best Class</div>
+        <div class="value" style="font-size:1.4rem;">{{ best_class }} ({{ best_class_avg }}%)</div>
+    </article>
+</section>
+
+<section class="panel">
+    <h3 style="margin-top:0;">Subject-wise Attendance</h3>
+    <div class="bars">
+        {% for item in subject_breakdown %}
+            <div>
+                <div class="bar" style="height: {{ item.value }}%;"></div>
+                <div class="bar-label">{{ item.subject }}</div>
+            </div>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="panel">
+    <h3 style="margin-top:0;">Shortage List (&lt; 75%)</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Student</th>
+                <th>USN</th>
+                <th>Attendance %</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in shortage %}
+                <tr>
+                    <td>{{ item.student.name }}</td>
+                    <td>{{ item.student.usn }}</td>
+                    <td>{{ item.attendance_pct }}</td>
+                </tr>
+            {% empty %}
+                <tr>
+                    <td colspan="3">No critical shortage students.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+{% endblock %}

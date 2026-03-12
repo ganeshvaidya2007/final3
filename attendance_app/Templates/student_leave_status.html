@@ -1,0 +1,35 @@
+{% extends "student_base.html" %}
+
+{% block student_content %}
+<section class="panel">
+    <h3 style="margin-top:0;">Your Leave Requests</h3>
+    <div style="overflow:auto;">
+        <table>
+            <thead>
+                <tr>
+                    <th>From</th>
+                    <th>To</th>
+                    <th>Teacher</th>
+                    <th>Reason</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for leave in leave_requests %}
+                    <tr>
+                        <td>{{ leave.start_date }}</td>
+                        <td>{{ leave.end_date }}</td>
+                        <td>{{ leave.teacher.name|default:"-" }}</td>
+                        <td>{{ leave.reason }}</td>
+                        <td><span class="pill">{{ leave.status }}</span></td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="5" class="muted">No leave requests submitted yet.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

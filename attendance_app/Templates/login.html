@@ -100,6 +100,24 @@
             background: #eef4ff;
             color: #1d4ed8;
         }
+        .role-link {
+            border: 1px solid var(--line);
+            border-radius: 9px;
+            background: #fff;
+            padding: 0.68rem 0.5rem;
+            text-align: center;
+            color: #374151;
+            cursor: pointer;
+            font-weight: 600;
+            user-select: none;
+            text-decoration: none;
+            display: block;
+        }
+        .role-link:hover {
+            border-color: #9ab7ff;
+            background: #eef4ff;
+            color: #1d4ed8;
+        }
         .submit {
             margin-top: 0.9rem;
             width: 100%;
@@ -171,11 +189,11 @@
                 <label class="field-label" for="password">Password</label>
                 <input class="input" id="password" name="password" type="password" required placeholder="********">
 
-                <input type="hidden" id="roleInput" name="role" value="{{ selected_role|default:'student' }}">
+                <input type="hidden" id="roleInput" name="role" value="{{ selected_role|default:'admin' }}">
                 <div class="roles">
                     <div class="role-btn" data-role="admin">Admin</div>
                     <div class="role-btn" data-role="staff">Staff</div>
-                    <div class="role-btn" data-role="student">Student</div>
+                    <a class="role-link" href="{% url 'student_login' %}">Student</a>
                 </div>
 
                 <button type="submit" class="submit">Sign In</button>
@@ -188,7 +206,7 @@
     <script>
         const roleInput = document.getElementById("roleInput");
         const roleButtons = document.querySelectorAll(".role-btn");
-        const activeRole = roleInput ? (roleInput.value || "student") : "student";
+        const activeRole = roleInput ? (roleInput.value || "admin") : "admin";
 
         function setRole(role) {
             if (!roleInput) {

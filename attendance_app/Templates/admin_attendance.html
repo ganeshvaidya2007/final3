@@ -16,6 +16,7 @@
         font-size:24px; font-weight:600;
     }
     .mark-all { color:#2f6fed; cursor:pointer; font-size:20px; text-decoration:none; }
+    .mark-all-absent { color:#dc2626; cursor:pointer; font-size:20px; text-decoration:none; margin-left:10px; }
     .cards { margin-top:10px; display:grid; grid-template-columns: repeat(2, 1fr); gap:10px; }
     .student {
         border:1px solid #e8edf7; border-radius:10px; padding:12px;
@@ -24,7 +25,8 @@
     }
     .student .name { font-size:24px; font-weight:600; }
     .student .usn { font-size:18px; color:#64748b; }
-    .switch { display:flex; align-items:center; gap:8px; font-size:22px; }
+    .switch { display:flex; align-items:center; gap:12px; font-size:20px; }
+    .switch label { display:flex; align-items:center; gap:6px; cursor:pointer; }
     .footer { margin-top:14px; display:flex; justify-content:flex-end; }
     .btn {
         border:0; background:#2f6fed; color:#fff; border-radius:8px; padding:10px 14px; cursor:pointer; font-size:22px;
@@ -59,7 +61,10 @@
 
     <div class="list-head">
         <span>Student List ({{ student_rows|length }})</span>
-        <a href="#" class="mark-all" onclick="event.preventDefault(); document.querySelectorAll('.present-input').forEach(el => el.checked=true);">Mark All Present</a>
+        <div>
+            <a href="#" class="mark-all" onclick="event.preventDefault(); document.querySelectorAll('.status-present').forEach(el => el.checked=true);">Mark All Present</a>
+            <a href="#" class="mark-all-absent" onclick="event.preventDefault(); document.querySelectorAll('.status-absent').forEach(el => el.checked=true);">Mark All Absent</a>
+        </div>
     </div>
 
     <div class="cards">
@@ -69,10 +74,16 @@
                     <div class="name">{{ row.obj.name }}</div>
                     <div class="usn">{{ row.obj.usn }}</div>
                 </div>
-                <label class="switch">
-                    <input class="present-input" type="checkbox" name="present_students" value="{{ row.obj.id }}" {% if row.present %}checked{% endif %}>
-                    Present
-                </label>
+                <div class="switch">
+                    <label>
+                        <input class="status-present" type="radio" name="status_{{ row.obj.id }}" value="P" {% if row.present %}checked{% endif %}>
+                        P
+                    </label>
+                    <label>
+                        <input class="status-absent" type="radio" name="status_{{ row.obj.id }}" value="A" {% if not row.present %}checked{% endif %}>
+                        A
+                    </label>
+                </div>
             </div>
         {% empty %}
             <p>No students found for selected class.</p>

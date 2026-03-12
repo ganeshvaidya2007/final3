@@ -1,0 +1,111 @@
+{% extends "staff_base.html" %}
+
+{% block staff_content %}
+<style>
+    .head { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
+    .head h2 { margin:0; font-size:2rem; }
+    .head p { margin:6px 0 0; color:#64748b; font-size:1rem; }
+    .btn-primary {
+        border:0; background:#2f6fed; color:#fff; border-radius:8px; padding:10px 14px; cursor:pointer; font-size:1rem;
+    }
+    .panel { margin-top:14px; }
+    .filters { display:grid; grid-template-columns: 1.5fr 1fr 1fr; gap:10px; margin-bottom:10px; }
+    .filters input, .filters select {
+        width:100%; border:1px solid #dbe3f2; border-radius:8px; padding:10px 12px; font-size:1rem;
+    }
+    table { width:100%; border-collapse: collapse; font-size:1rem; }
+    th, td { border-bottom:1px solid #edf2fb; padding:10px; text-align:left; }
+    th { color:#64748b; font-weight:600; }
+    .pill { background:#eff4ff; color:#2f6fed; padding:3px 8px; border-radius:999px; font-size:0.9rem; }
+    .btn-delete {
+        border: 1px solid #dc2626;
+        background: #fff1f2;
+        color: #b91c1c;
+        border-radius: 8px;
+        padding: 6px 10px;
+        cursor: pointer;
+        font-size: 0.9rem;
+    }
+    .add-form { margin-top:12px; display:grid; grid-template-columns: repeat(5, 1fr) auto; gap:8px; }
+    .add-form input, .add-form select { border:1px solid #dbe3f2; border-radius:8px; padding:10px; font-size:0.95rem; }
+    @media (max-width: 1100px) {
+        .filters { grid-template-columns: 1fr; }
+        .add-form { grid-template-columns: 1fr; }
+        table { display:block; overflow:auto; }
+    }
+</style>
+
+<div class="head">
+    <div>
+        <h2>Students</h2>
+        <p>Manage student records and information.</p>
+    </div>
+    <button class="btn-primary" type="button" onclick="document.getElementById('add-student').scrollIntoView({behavior:'smooth'});">+ Add Student</button>
+</div>
+
+<section class="panel">
+    <form method="get" class="filters">
+        <input type="text" name="q" placeholder="Search by name or USN..." value="{{ search }}">
+        <select name="branch">
+            {% for item in branch_options %}
+                <option value="{{ item }}" {% if selected_branch == item %}selected{% endif %}>{{ item }} Branches</option>
+            {% endfor %}
+        </select>
+        <select name="sem">
+            {% for item in sem_options %}
+                <option value="{{ item }}" {% if selected_sem == item %}selected{% endif %}>Sem: {{ item }}</option>
+            {% endfor %}
+        </select>
+    </form>
+
+    <table>
+        <thead>
+            <tr>
+                <th>NAME</th>
+                <th>USN</th>
+                <th>BRANCH</th>
+                <th>SEM</th>
+                <th>SEC</th>
+                <th>ACTION</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for student in students %}
+                <tr>
+                    <td>{{ student.name }}</td>
+                    <td>{{ student.usn }}</td>
+                    <td><span class="pill">{{ student.branch }}</span></td>
+                    <td>{{ student.sem }}</td>
+                    <td>{{ student.sec }}</td>
+                    <td>
+                        <form method="post" onsubmit="return confirm('Delete {{ student.name }}?');">
+                            {% csrf_token %}
+                            <input type="hidden" name="action" value="delete_student">
+                            <input type="hidden" name="student_id" value="{{ student.id }}">
+                            <button type="submit" class="btn-delete">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+            {% empty %}
+                <tr><td colspan="6">No students found.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <form id="add-student" method="post" class="add-form">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="save_student">
+        <input type="text" name="name" placeholder="Student Name" required>
+        <input type="text" name="usn" placeholder="USN" required>
+        <select name="branch">
+            <option value="CS">CS</option>
+            <option value="IS">IS</option>
+            <option value="EC">EC</option>
+            <option value="ME">ME</option>
+        </select>
+        <input type="number" min="1" max="8" name="sem" placeholder="Sem" required>
+        <input type="text" maxlength="1" name="sec" placeholder="Sec" required>
+        <button class="btn-primary" type="submit">Save</button>
+    </form>
+</section>
+{% endblock %}

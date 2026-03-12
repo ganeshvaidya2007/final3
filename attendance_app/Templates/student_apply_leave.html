@@ -1,0 +1,34 @@
+{% extends "student_base.html" %}
+
+{% block student_content %}
+<section class="panel">
+    <h3 style="margin-top:0;">Apply For Leave</h3>
+    {% if student_profile %}
+        <form method="post" class="form-grid">
+            {% csrf_token %}
+            <label class="field">Start Date
+                <input type="date" name="start_date" required>
+            </label>
+            <label class="field">End Date
+                <input type="date" name="end_date" required>
+            </label>
+            <label class="field full">Staff (Teacher)
+                <select name="teacher_id" required>
+                    <option value="">Select teacher</option>
+                    {% for teacher in teacher_options %}
+                        <option value="{{ teacher.id }}">{{ teacher.name }} ({{ teacher.subject }})</option>
+                    {% endfor %}
+                </select>
+            </label>
+            <label class="field full">Reason
+                <textarea name="reason" rows="3" required></textarea>
+            </label>
+            <div class="full">
+                <button class="btn" type="submit" style="cursor:pointer;">Submit Leave Request</button>
+            </div>
+        </form>
+    {% else %}
+        <p style="color:#b45309;">Leave can be applied after profile linking.</p>
+    {% endif %}
+</section>
+{% endblock %}

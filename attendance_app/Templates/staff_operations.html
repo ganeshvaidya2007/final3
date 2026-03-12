@@ -1,0 +1,39 @@
+{% extends "staff_base.html" %}
+
+{% block staff_content %}
+<section class="panel">
+    <h3 style="margin:0 0 12px;">Staff Operations</h3>
+    <div class="action-grid">
+        <article class="action-card">
+            <h4>Add Student</h4>
+            <p>Add new student records.</p>
+            <a class="btn" href="{% url 'staff_students' %}">Open</a>
+        </article>
+        <article class="action-card">
+            <h4>Add Attendance</h4>
+            <p>Mark attendance for today.</p>
+            <a class="btn" href="{% url 'staff_attendance' %}">Open</a>
+        </article>
+        <article class="action-card">
+            <h4>Modify Attendance</h4>
+            <p>Edit saved attendance entries.</p>
+            <a class="btn" href="{% url 'staff_attendance' %}">Open</a>
+        </article>
+        <article class="action-card">
+            <h4>View Attendance</h4>
+            <p>View attendance reports.</p>
+            <a class="btn" href="{% url 'staff_reports' %}">Open</a>
+        </article>
+        <article class="action-card">
+            <h4>Manage Student Leave</h4>
+            <p>Approve or reject student requests.</p>
+            <a class="btn" href="{% url 'staff_student_leave' %}">Open</a>
+        </article>
+        <article class="action-card">
+            <h4>Apply Leave</h4>
+            <p>Send your leave request to admin.</p>
+            <a class="btn" href="{% url 'staff_apply_leave' %}">Open</a>
+        </article>
+    </div>
+</section>
+{% endblock %}

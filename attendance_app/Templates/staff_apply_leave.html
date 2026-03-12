@@ -1,0 +1,22 @@
+{% extends "staff_base.html" %}
+
+{% block staff_content %}
+<section class="panel">
+    <h3 style="margin-top:0;">Apply Leave (Send To Admin)</h3>
+    <form method="post" class="form-grid">
+        {% csrf_token %}
+        <label class="field">Start Date
+            <input type="date" name="start_date" required>
+        </label>
+        <label class="field">End Date
+            <input type="date" name="end_date" required>
+        </label>
+        <label class="field full">Reason
+            <textarea name="reason" rows="3" required></textarea>
+        </label>
+        <div class="full">
+            <button class="btn" type="submit" style="cursor:pointer;">Submit To Admin</button>
+        </div>
+    </form>
+</section>
+{% endblock %}

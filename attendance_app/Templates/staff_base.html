@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ page_title|default:'Staff Portal' }}</title>
+    <style>
+        :root {
+            --bg: #f4f6fb;
+            --card: #ffffff;
+            --text: #111827;
+            --muted: #6b7280;
+            --line: #e8edf7;
+            --blue: #2f6fed;
+            --blue-soft: #ebf2ff;
+            --green: #16a34a;
+            --red: #dc2626;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+        }
+        .layout { display: flex; min-height: 100vh; }
+        .sidebar {
+            width: 240px;
+            background: #fff;
+            border-right: 1px solid var(--line);
+            padding: 16px 14px;
+            flex-shrink: 0;
+        }
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 10px 16px;
+            border-bottom: 1px solid var(--line);
+            margin-bottom: 8px;
+        }
+        .brand-badge {
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            background: var(--blue);
+            color: #fff;
+            display: grid;
+            place-items: center;
+            font-weight: 700;
+        }
+        .menu { list-style: none; margin: 10px 0 0; padding: 0; }
+        .menu a {
+            display: block;
+            text-decoration: none;
+            color: #334155;
+            padding: 11px 12px;
+            border-radius: 8px;
+            margin-bottom: 5px;
+            font-size: 15px;
+        }
+        .menu a.active {
+            background: var(--blue-soft);
+            color: var(--blue);
+            font-weight: 600;
+        }
+        .content { flex: 1; padding: 22px; }
+        .top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        h1 { margin: 0; font-size: 2rem; color: #0f172a; }
+        p { color: var(--muted); margin: 6px 0 0; }
+        .btn {
+            text-decoration: none;
+            border: 1px solid #d7e0f2;
+            background: #fff;
+            color: #1f2937;
+            border-radius: 8px;
+            padding: 8px 12px;
+            display: inline-block;
+        }
+        .grid {
+            margin-top: 16px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+        .card {
+            background: #fff;
+            border: 1px solid #e6edf8;
+            border-radius: 12px;
+            padding: 16px;
+        }
+        .k { font-size: 2rem; font-weight: 700; color: #1d4ed8; margin-top: 6px; }
+        .panel {
+            margin-top: 14px;
+            background: #fff;
+            border: 1px solid #e6edf8;
+            border-radius: 12px;
+            padding: 16px;
+        }
+        .action-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 10px;
+        }
+        .action-card {
+            border: 1px solid #dbe5f6;
+            border-radius: 10px;
+            padding: 12px;
+            background: #fafcff;
+        }
+        .action-card h4 {
+            margin: 0 0 6px;
+            font-size: 15px;
+            color: #1e3a8a;
+        }
+        .action-card p {
+            margin: 0 0 10px;
+            font-size: 13px;
+        }
+        .messages { margin: 0 0 12px; }
+        .msg {
+            border-radius: 8px;
+            border: 1px solid #bee7cf;
+            background: #e9f9f0;
+            color: #0f5132;
+            padding: 8px 10px;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+        .field { display: grid; gap: 6px; }
+        .field input, .field textarea {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #d7e0f2;
+            border-radius: 8px;
+        }
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+            max-width: 700px;
+        }
+        .full { grid-column: 1 / -1; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td {
+            text-align: left;
+            border-bottom: 1px solid #eef2f9;
+            padding: 8px 4px;
+            vertical-align: top;
+        }
+        .muted { color: var(--muted); }
+        .pill {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 999px;
+            font-size: 12px;
+            text-transform: capitalize;
+            border: 1px solid #dbe5f6;
+            background: #f8fbff;
+            color: #1f3b7a;
+        }
+        .btn-accept {
+            border: 1px solid var(--green);
+            color: #166534;
+            background: #ecfdf5;
+            border-radius: 6px;
+            padding: 4px 8px;
+            cursor: pointer;
+        }
+        .btn-reject {
+            border: 1px solid var(--red);
+            color: #991b1b;
+            background: #fef2f2;
+            border-radius: 6px;
+            padding: 4px 8px;
+            cursor: pointer;
+        }
+        @media (max-width: 960px) {
+            .layout { flex-direction: column; }
+            .sidebar {
+                width: 100%;
+                border-right: 0;
+                border-bottom: 1px solid var(--line);
+            }
+            .grid { grid-template-columns: 1fr; }
+            .action-grid { grid-template-columns: 1fr; }
+            .form-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="layout">
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-badge">T</div>
+            </div>
+            <ul class="menu">
+                <li><a class="{% if active_page == 'dashboard' %}active{% endif %}" href="{% url 'staff_dashboard' %}">Dashboard</a></li>
+                <li><a class="{% if active_page == 'operations' %}active{% endif %}" href="{% url 'staff_operations' %}">Operations</a></li>
+                <li><a class="{% if active_page == 'student_leave' %}active{% endif %}" href="{% url 'staff_student_leave' %}">Student Leave</a></li>
+                <li><a class="{% if active_page == 'apply_leave' %}active{% endif %}" href="{% url 'staff_apply_leave' %}">Apply Leave</a></li>
+                <li><a class="{% if active_page == 'leave_status' %}active{% endif %}" href="{% url 'staff_leave_status' %}">Leave Status</a></li>
+            </ul>
+        </aside>
+
+        <main class="content">
+            <div class="top">
+                <div>
+                    <h1>{{ heading }}</h1>
+                    <p>{{ subtitle }}</p>
+                </div>
+                <a class="btn" href="{% url 'logout' %}">Logout</a>
+            </div>
+
+            {% if messages %}
+                <div class="messages">
+                    {% for message in messages %}
+                        <div class="msg">{{ message }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            {% block staff_content %}{% endblock %}
+        </main>
+    </div>
+</body>
+</html>

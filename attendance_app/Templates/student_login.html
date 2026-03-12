@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Login</title>
+    <style>
+        :root {
+            --bg: #f2f4f8;
+            --card: #ffffff;
+            --line: #e4e9f3;
+            --blue: #2f6fed;
+            --text: #111827;
+            --muted: #6b7280;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: var(--bg);
+            display: grid;
+            place-items: center;
+            padding: 1rem;
+        }
+        .card {
+            width: 100%;
+            max-width: 420px;
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            box-shadow: 0 12px 30px rgba(16, 24, 40, 0.08);
+            padding: 1.6rem;
+        }
+        h1 {
+            margin: 0;
+            text-align: center;
+            color: var(--text);
+            font-size: 2rem;
+        }
+        .sub {
+            text-align: center;
+            color: var(--muted);
+            margin: 0.35rem 0 1.1rem 0;
+            font-size: 1rem;
+        }
+        .field-label {
+            display: block;
+            font-size: 0.8rem;
+            color: #374151;
+            margin-bottom: 0.3rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        .input {
+            width: 100%;
+            border: 1px solid var(--line);
+            border-radius: 9px;
+            padding: 0.72rem 0.8rem;
+            margin-bottom: 0.95rem;
+            font-size: 0.95rem;
+            background: #f8faff;
+        }
+        .input:focus {
+            outline: none;
+            border-color: #bfd0ff;
+            box-shadow: 0 0 0 3px rgba(47, 111, 237, 0.15);
+            background: #fff;
+        }
+        .submit {
+            margin-top: 0.6rem;
+            width: 100%;
+            border: 0;
+            border-radius: 9px;
+            padding: 0.78rem;
+            font-size: 1rem;
+            font-weight: 700;
+            color: #fff;
+            background: linear-gradient(180deg, #3d7aff, #2f6fed);
+            cursor: pointer;
+        }
+        .msg {
+            margin-bottom: 0.8rem;
+            border-radius: 8px;
+            padding: 0.6rem 0.72rem;
+            font-size: 0.88rem;
+            background: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #fecaca;
+        }
+        .switch {
+            display: block;
+            margin-top: 0.9rem;
+            text-align: center;
+            color: #1d4ed8;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>Student Login</h1>
+        <p class="sub">Sign in to view your attendance details</p>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="msg">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+
+        <form method="post">
+            {% csrf_token %}
+            <label class="field-label" for="username">Email / Username</label>
+            <input class="input" id="username" name="username" type="text" required value="{{ typed_username|default:'' }}" placeholder="student@college.edu">
+
+            <label class="field-label" for="password">Password</label>
+            <input class="input" id="password" name="password" type="password" required placeholder="********">
+
+            <button type="submit" class="submit">Sign In as Student</button>
+        </form>
+
+        <a class="switch" href="{% url 'login' %}">Admin / Staff login</a>
+    </div>
+</body>
+</html>

@@ -1,0 +1,40 @@
+{% extends "student_base.html" %}
+
+{% block student_content %}
+<section class="panel">
+    <h3 style="margin-top:0;">Your Attendance Details</h3>
+    {% if student_profile %}
+        <p>Student: <strong>{{ student_profile.name }}</strong> ({{ student_profile.usn }})</p>
+        <div style="overflow:auto;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Subject</th>
+                        <th>Class</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in recent_attendance %}
+                        <tr>
+                            <td>{{ row.date }}</td>
+                            <td>{{ row.subject }}</td>
+                            <td>{{ row.class_section }}</td>
+                            <td class="{% if row.is_present %}status-present{% else %}status-absent{% endif %}">
+                                {% if row.is_present %}Present{% else %}Absent{% endif %}
+                            </td>
+                        </tr>
+                    {% empty %}
+                        <tr>
+                            <td colspan="4" class="muted">No attendance records available yet.</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p style="color:#b45309;">No student profile linked to this account yet.</p>
+    {% endif %}
+</section>
+{% endblock %}

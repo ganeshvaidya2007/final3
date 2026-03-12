@@ -4,8 +4,8 @@
 
 {% block extra_css %}
 <style>
-    .header h1 { margin: 0; font-size: 44px; }
-    .header p { margin: 6px 0 0; color: #64748b; font-size: 30px; }
+    .header h1 { margin: 0; font-size: 2rem; }
+    .header p { margin: 6px 0 0; color: #64748b; font-size: 1rem; }
     .cards {
         margin-top: 18px;
         display: grid;
@@ -23,8 +23,8 @@
         color: #fff;
         border-color: transparent;
     }
-    .kpi { font-size: 52px; font-weight: 700; margin-top: 8px; }
-    .label { font-size: 32px; color: #64748b; }
+    .kpi { font-size: 2.2rem; font-weight: 700; margin-top: 8px; }
+    .label { font-size: 1rem; color: #64748b; }
     .card.blue .label { color: #e5edff; }
     .chip {
         float: right;
@@ -32,7 +32,7 @@
         color: #2fb573;
         border-radius: 999px;
         padding: 3px 8px;
-        font-size: 24px;
+        font-size: 0.9rem;
         font-weight: 600;
     }
     .section {
@@ -42,7 +42,7 @@
         border-radius: 14px;
         padding: 16px;
     }
-    .section h3 { margin: 0 0 12px; font-size: 40px; }
+    .section h3 { margin: 0 0 12px; font-size: 1.9rem; }
     .bars {
         display: grid;
         grid-template-columns: repeat(6, 1fr);
@@ -51,8 +51,8 @@
         gap: 12px;
     }
     .bar { width: 28px; margin: 0 auto; background: linear-gradient(180deg, #5491ff, #2f6fed); border-radius: 6px 6px 0 0; }
-    .bar-label { text-align: center; margin-top: 8px; color: #64748b; font-size: 24px; }
-    .activity li { list-style: none; padding: 8px 0; border-bottom: 1px solid #eef2f9; font-size: 28px; }
+    .bar-label { text-align: center; margin-top: 8px; color: #64748b; font-size: 0.95rem; }
+    .activity li { list-style: none; padding: 8px 0; border-bottom: 1px solid #eef2f9; font-size: 1rem; }
     .activity li:last-child { border-bottom: 0; }
     .bottom {
         margin-top: 14px;
@@ -73,10 +73,20 @@
         background: #fff;
     }
     .donut-wrap { display: flex; align-items: center; gap: 20px; }
-    .legend li { list-style: none; margin-bottom: 8px; font-size: 24px; }
+    .legend li { list-style: none; margin-bottom: 8px; font-size: 0.95rem; }
     .legend span { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 8px; }
     .export { text-align: center; min-height: 210px; display: grid; place-items: center; }
-    .export button { border: 0; background: #111827; color: #fff; border-radius: 8px; padding: 10px 14px; cursor: pointer; font-size: 24px; }
+    .export .download-link {
+        display: inline-block;
+        border: 0;
+        background: #111827;
+        color: #fff;
+        border-radius: 8px;
+        padding: 10px 14px;
+        cursor: pointer;
+        font-size: 0.95rem;
+        text-decoration: none;
+    }
     @media (max-width: 1100px) {
         .cards, .bottom { grid-template-columns: 1fr; }
     }
@@ -91,22 +101,22 @@
 
 <section class="cards">
     <article class="card">
-        <div style="font-size:28px; color:#2f6fed;">Students <span class="chip">+2.5%</span></div>
+        <div style="font-size:1.9rem; color:#2f6fed;">Students <span class="chip">+2.5%</span></div>
         <div class="kpi">{{ total_students }}</div>
         <div class="label">Total Students</div>
     </article>
     <article class="card">
-        <div style="font-size:28px; color:#2f6fed;">Classes</div>
+        <div style="font-size:1.9rem; color:#2f6fed;">Classes</div>
         <div class="kpi">{{ classes_conducted }}</div>
         <div class="label">Classes Conducted</div>
     </article>
     <article class="card">
-        <div style="font-size:28px; color:#2fb573;">Attendance</div>
+        <div style="font-size:1.9rem; color:#2fb573;">Attendance</div>
         <div class="kpi">{{ avg_attendance }}%</div>
         <div class="label">Avg. Attendance</div>
     </article>
     <article class="card blue">
-        <div style="font-size:28px;">Today</div>
+        <div style="font-size:1.9rem;">Today</div>
         <div class="kpi">{{ classes_today }}</div>
         <div class="label">Classes Today</div>
     </article>
@@ -149,8 +159,9 @@
     <article class="section export">
         <div>
             <h3 style="margin-bottom:6px;">Quick Export</h3>
-            <p style="color:#64748b; font-size:26px;">Download this week's summary</p>
-            <button type="button">Download PDF</button>
+            <p style="color:#64748b; font-size:1rem;">Download this week's summary</p>
+            {% url 'admin_export_pdf' as export_pdf_url %}
+            <a class="download-link" href="{% firstof export_pdf_url '/admin-export-pdf/' %}">Download PDF</a>
         </div>
     </article>
 </section>

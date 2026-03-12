@@ -1,0 +1,53 @@
+{% extends "staff_base.html" %}
+
+{% block staff_content %}
+<section class="panel">
+    <h3 style="margin:0 0 8px;">Manage Student Leave</h3>
+    {% if teacher_profile %}
+        <p>Viewing requests assigned to <strong>{{ teacher_profile.name }}</strong>.</p>
+    {% else %}
+        <p>No linked teacher profile found for this user. Showing all requests.</p>
+    {% endif %}
+    <div style="overflow:auto;">
+        <table>
+            <thead>
+                <tr>
+                    <th>Student</th>
+                    <th>From</th>
+                    <th>To</th>
+                    <th>Reason</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for leave in teacher_leave_requests %}
+                    <tr>
+                        <td>{{ leave.student.name }} ({{ leave.student.usn }})</td>
+                        <td>{{ leave.start_date }}</td>
+                        <td>{{ leave.end_date }}</td>
+                        <td>{{ leave.reason }}</td>
+                        <td><span class="pill">{{ leave.status }}</span></td>
+                        <td>
+                            {% if leave.status == 'pending' %}
+                                <form method="post" style="display:flex; gap:8px;">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="leave_id" value="{{ leave.id }}">
+                                    <button type="submit" name="action" value="approve_leave" class="btn-accept">Approve</button>
+                                    <button type="submit" name="action" value="reject_leave" class="btn-reject">Reject</button>
+                                </form>
+                            {% else %}
+                                <span class="muted">No action</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="6" class="muted">No leave requests found.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

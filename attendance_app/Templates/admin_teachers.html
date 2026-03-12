@@ -24,6 +24,7 @@
     .subject { margin-top:10px; color:#374151; font-size:22px; }
     .actions { margin-top:10px; display:flex; gap:8px; }
     .actions button { flex:1; border:1px solid #e8edf7; border-radius:8px; padding:8px 10px; background:#fff; font-size:18px; }
+    .btn-remove { color:#dc2626; }
     .add-form {
         margin-top:12px; background:#fff; border:1px solid #e8edf7; border-radius:12px; padding:12px;
         display:grid; grid-template-columns: 1fr 1fr 1fr auto; gap:8px;
@@ -56,8 +57,18 @@
             </div>
             <div class="subject">{{ teacher.subject }}</div>
             <div class="actions">
-                <button type="button">Edit</button>
-                <button type="button" style="color:#dc2626;">Remove</button>
+                <button
+                    type="button"
+                    onclick="startTeacherEdit('{{ teacher.id }}', '{{ teacher.name|escapejs }}', '{{ teacher.email|escapejs }}', '{{ teacher.subject|escapejs }}')"
+                >
+                    Edit
+                </button>
+                <form method="post" onsubmit="return confirm('Remove {{ teacher.name|escapejs }}?');" style="flex:1;">
+                    {% csrf_token %}
+                    <input type="hidden" name="action" value="delete_teacher">
+                    <input type="hidden" name="teacher_id" value="{{ teacher.id }}">
+                    <button type="submit" class="btn-remove" style="width:100%;">Remove</button>
+                </form>
             </div>
         </article>
     {% endfor %}
@@ -65,9 +76,36 @@
 
 <form id="add-teacher" method="post" class="add-form">
     {% csrf_token %}
-    <input type="text" name="name" placeholder="Teacher Name" required>
-    <input type="email" name="email" placeholder="Email" required>
-    <input type="text" name="subject" placeholder="Subject" required>
-    <button class="btn" type="submit">Save</button>
+    <input type="hidden" name="action" value="save_teacher">
+    <input type="hidden" id="teacher-id" name="teacher_id" value="">
+    <input type="text" id="teacher-name" name="name" placeholder="Teacher Name" required>
+    <input type="email" id="teacher-email" name="email" placeholder="Email" required>
+    <input type="text" id="teacher-subject" name="subject" placeholder="Subject" required>
+    <button id="teacher-save-btn" class="btn" type="submit">Save</button>
 </form>
+
+<div style="margin-top:8px;">
+    <button type="button" class="btn" id="teacher-cancel-btn" onclick="resetTeacherForm()" style="display:none;">Cancel Edit</button>
+</div>
+
+<script>
+    function startTeacherEdit(id, name, email, subject) {
+        document.getElementById("teacher-id").value = id;
+        document.getElementById("teacher-name").value = name;
+        document.getElementById("teacher-email").value = email;
+        document.getElementById("teacher-subject").value = subject;
+        document.getElementById("teacher-save-btn").textContent = "Update";
+        document.getElementById("teacher-cancel-btn").style.display = "inline-block";
+        document.getElementById("add-teacher").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function resetTeacherForm() {
+        document.getElementById("teacher-id").value = "";
+        document.getElementById("teacher-name").value = "";
+        document.getElementById("teacher-email").value = "";
+        document.getElementById("teacher-subject").value = "";
+        document.getElementById("teacher-save-btn").textContent = "Save";
+        document.getElementById("teacher-cancel-btn").style.display = "none";
+    }
+</script>
 {% endblock %}
